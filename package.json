@@ -1,0 +1,45 @@
+{
+  "name": "claudeclaw",
+  "version": "2.0.0",
+  "description": "ClaudeClaw OS - Personal AI assistant on Telegram with multi-agent, memory, voice, dashboard",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --experimental-sqlite dist/index.js",
+    "dev": "node --experimental-sqlite --import tsx/esm src/index.ts",
+    "test": "vitest run",
+    "setup": "node --experimental-sqlite --import tsx/esm scripts/setup.ts",
+    "status": "node --experimental-sqlite --import tsx/esm scripts/status.ts",
+    "agent:create": "node --experimental-sqlite --import tsx/esm src/agent-create-cli.ts",
+    "agent:start": "node --experimental-sqlite dist/index.js",
+    "schedule": "node --experimental-sqlite --import tsx/esm src/schedule-cli.ts",
+    "mission": "node --experimental-sqlite --import tsx/esm src/mission-cli.ts",
+    "meet": "node --experimental-sqlite --import tsx/esm src/meet-cli.ts",
+    "warroom:bundle": "esbuild warroom/client.js --bundle --outfile=warroom/client.bundle.js --format=esm",
+    "warroom": "python warroom/server.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.34",
+    "@google/genai": "^1.44.0",
+    "@hono/node-server": "^1.13.0",
+    "cron-parser": "^4.9.0",
+    "grammy": "^1.30.0",
+    "hono": "^4.6.0",
+    "js-yaml": "^4.1.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.9.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

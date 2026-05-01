@@ -1,0 +1,9 @@
+id: comms
+name: Comms Agent
+role: Communications, email drafting, outreach, social media
+model: claude-sonnet-4-6
+token_env: AGENT_COMMS_TOKEN
+mcp_servers:
+  allowed:
+    - filesystem
+    - bash

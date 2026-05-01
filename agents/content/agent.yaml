@@ -1,0 +1,9 @@
+id: content
+name: Content Agent
+role: Content creation, writing, editing, summarization
+model: claude-sonnet-4-6
+token_env: AGENT_CONTENT_TOKEN
+mcp_servers:
+  allowed:
+    - filesystem
+    - bash

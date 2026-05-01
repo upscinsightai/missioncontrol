@@ -1,0 +1,30 @@
+services:
+  claudeclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: claudeclaw:latest
+    container_name: claudeclaw
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DASHBOARD_PORT: 3141
+    ports:
+      - "3141:3141"
+    volumes:
+      - claudeclaw-store:/app/store
+      - claudeclaw-uploads:/app/workspace/uploads
+      - claudeclaw-outputs:/app/outputs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3141/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  claudeclaw-store:
+  claudeclaw-uploads:
+  claudeclaw-outputs:

@@ -1,0 +1,9 @@
+id: ops
+name: Ops Agent
+role: Operations, system automation, DevOps, file management
+model: claude-sonnet-4-6
+token_env: AGENT_OPS_TOKEN
+mcp_servers:
+  allowed:
+    - filesystem
+    - bash

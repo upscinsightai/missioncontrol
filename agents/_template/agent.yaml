@@ -1,0 +1,9 @@
+id: _template
+name: Template Agent
+role: Describe the agent's role here
+model: claude-sonnet-4-6
+token_env: AGENT_TEMPLATE_TOKEN
+mcp_servers:
+  allowed:
+    - filesystem
+    - bash

@@ -1,0 +1,10 @@
+id: research
+name: Research Agent
+role: Research, analysis, fact-finding, competitive intelligence
+model: claude-sonnet-4-6
+token_env: AGENT_RESEARCH_TOKEN
+mcp_servers:
+  allowed:
+    - filesystem
+    - bash
+    - brave-search

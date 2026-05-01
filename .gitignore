@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+store/
+workspace/uploads/
+warroom/client.bundle.js
+warroom/__pycache__/
+warroom/.venv/
+*.log
+.DS_Store
+*.pid
+outputs/meet_briefs/
+.vitest-cache/
+.tsbuildinfo

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(curl *)",
+      "Bash(node -e ' *)",
+      "Bash(grep -c \"^\\\\.env$\" .gitignore)"
+    ]
+  }
+}
