@@ -152,6 +152,6 @@ app.get('/warroom', (c) => {
 
 export async function startDashboardServer(): Promise<void> {
   const port = DASHBOARD_PORT ?? 3141;
-  serve({ fetch: app.fetch, port });
-  logger.info({ port }, 'Dashboard started');
+  serve({ fetch: app.fetch, port, hostname: '0.0.0.0' });
+  logger.info({ port, host: '0.0.0.0' }, 'Dashboard started');
 }

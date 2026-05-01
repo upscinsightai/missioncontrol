@@ -107,7 +107,6 @@ function stopWarRoom(): void {
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 async function startDashboard(): Promise<void> {
-  if (!DASHBOARD_TOKEN) return;
   try {
     const { startDashboardServer } = await import('./dashboard.js');
     await startDashboardServer();
