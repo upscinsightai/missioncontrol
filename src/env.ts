@@ -31,6 +31,11 @@ export function readEnvFile(keys?: string[]): Record<string, string> {
         // never throw
       }
     }
+    for (const [k, v] of Object.entries(process.env)) {
+      if (typeof v === 'string' && v !== '' && cache[k] === undefined) {
+        cache[k] = v;
+      }
+    }
   }
   if (!keys) return { ...cache };
   const out: Record<string, string> = {};

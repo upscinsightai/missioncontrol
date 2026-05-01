@@ -29,19 +29,32 @@ function resolveAgentId(): string {
 // ─── Lock file ────────────────────────────────────────────────────────────────
 function acquireLock(): void {
   if (existsSync(LOCK_FILE)) {
-    const pid = parseInt((readFileSync(LOCK_FILE, 'utf-8') || '0'), 10);
-    if (pid && pid !== process.pid) {
+    const raw = (readFileSync(LOCK_FILE, 'utf-8') || '').trim();
+    const [pidStr, hostStr] = raw.split('@');
+    const pid = parseInt(pidStr || '0', 10);
+    const host = hostStr ?? '';
+    const sameHost = host === '' || host === (process.env['HOSTNAME'] ?? '');
+    if (pid && pid !== process.pid && sameHost) {
       try {
         process.kill(pid, 0);
-        logger.error({ lockFile: LOCK_FILE, pid }, 'Another instance is running. Exiting.');
-        process.exit(1);
+        const cmd = (() => {
+          try { return readFileSync(`/proc/${pid}/cmdline`, 'utf-8'); }
+          catch { return ''; }
+        })();
+        if (cmd.includes('node')) {
+          logger.error({ lockFile: LOCK_FILE, pid }, 'Another instance is running. Exiting.');
+          process.exit(1);
+        }
+        logger.warn({ pid, cmd: cmd.slice(0, 60) }, 'Lock pid alive but not our process, reclaiming');
       } catch {
         logger.warn({ pid }, 'Stale lock file, proceeding');
       }
+    } else if (!sameHost) {
+      logger.warn({ pid, host }, 'Lock from different host/container, reclaiming');
     }
   }
   mkdirSync(STORE_DIR, { recursive: true });
-  writeFileSync(LOCK_FILE, String(process.pid));
+  writeFileSync(LOCK_FILE, `${process.pid}@${process.env['HOSTNAME'] ?? ''}`);
 }
 
 function releaseLock(): void {

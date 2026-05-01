@@ -6,11 +6,29 @@ services:
     image: claudeclaw:latest
     container_name: claudeclaw
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
       NODE_ENV: production
       DASHBOARD_PORT: 3141
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      ALLOWED_CHAT_ID: ${ALLOWED_CHAT_ID}
+      ADMIN_CHAT_ID: ${ADMIN_CHAT_ID:-${ALLOWED_CHAT_ID}}
+      ROUTER_BASE_URL: ${ROUTER_BASE_URL}
+      ROUTER_API_KEY: ${ROUTER_API_KEY}
+      ROUTER_EMBED_MODEL: ${ROUTER_EMBED_MODEL:-gemini/gemini-embedding-2-preview}
+      ROUTER_TTS_MODEL: ${ROUTER_TTS_MODEL:-google-tts/en}
+      ROUTER_IMAGE_MODEL: ${ROUTER_IMAGE_MODEL:-cx/gpt-5.4-image}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_API_KEY_2: ${GROQ_API_KEY_2:-}
+      GROQ_API_KEY_3: ${GROQ_API_KEY_3:-}
+      GROQ_API_KEY_4: ${GROQ_API_KEY_4:-}
+      GROQ_API_KEY_5: ${GROQ_API_KEY_5:-}
+      GROQ_API_KEY_6: ${GROQ_API_KEY_6:-}
+      GROQ_API_KEY_7: ${GROQ_API_KEY_7:-}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-claude-sonnet-4-6}
+      AGENT_MAX_TURNS: ${AGENT_MAX_TURNS:-30}
+      AGENT_TIMEOUT_MS: ${AGENT_TIMEOUT_MS:-900000}
+      DASHBOARD_TOKEN: ${DASHBOARD_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
       - "3141:3141"
     volumes:
